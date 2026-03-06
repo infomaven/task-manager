@@ -6,6 +6,7 @@ type Task = {
   id: string;
   title: string;
   completed: boolean;
+  dueDate?: string | null;
 };
 
 type TaskItemProps = {
@@ -20,6 +21,40 @@ type TaskItemProps = {
   onDelete: (id: string) => void;
   onToggleComplete: (id: string) => void;
 };
+
+function getDueDateInfo(dueDate?: string | null): { label: string | null; isOverdue: boolean } {
+  if (!dueDate) {
+    return { label: null, isOverdue: false };
+  }
+
+  const parsed = new Date(dueDate);
+  if (Number.isNaN(parsed.getTime())) {
+    return { label: null, isOverdue: false };
+  }
+
+  const today = new Date();
+  const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const target = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+
+  const diffDays = Math.round((target.getTime() - startOfToday.getTime()) / 86_400_000);
+
+  if (diffDays === 0) {
+    return { label: "Today", isOverdue: false };
+  }
+
+  if (diffDays === 1) {
+    return { label: "Tomorrow", isOverdue: false };
+  }
+
+  if (diffDays > 1) {
+    return { label: `In ${diffDays} days`, isOverdue: false };
+  }
+
+  const daysOverdue = Math.abs(diffDays);
+  const label = daysOverdue === 1 ? "1 day overdue" : `${daysOverdue} days overdue`;
+
+  return { label, isOverdue: true };
+}
 
 export function TaskItem({
   task,
@@ -73,6 +108,9 @@ export function TaskItem({
   // We assume the parent updates task prop after edit-save.
   // If not editing, show task.completed, but after saving, uncheck if just edited.
   const shouldShowCheckboxChecked = isEditing ? false : !!task.completed;
+
+  const { label: dueLabel, isOverdue } = getDueDateInfo(task.dueDate);
+  const showAsOverdue = isOverdue && !task.completed;
 
   return (
     <li
@@ -131,24 +169,37 @@ export function TaskItem({
             </button>
           </form>
         ) : (
-          <span
-            tabIndex={0}
-            role="button"
-            aria-label={`Edit task "${task.title}"`}
-            className={`truncate text-sm outline-none focus:ring-2 focus:ring-blue-500/60 ${
-              task.completed
-                ? "text-zinc-400 line-through dark:text-zinc-500"
-                : "text-zinc-800 dark:text-zinc-100"
-            }`}
-            onKeyDown={e => {
-              if (e.key === "Enter" || e.key === " ") {
-                onEditStart(task.id, task.title);
-                e.preventDefault();
-              }
-            }}
-          >
-            {task.title}
-          </span>
+          <div className="flex min-w-0 flex-col">
+            <span
+              tabIndex={0}
+              role="button"
+              aria-label={`Edit task "${task.title}"`}
+              className={`truncate text-sm outline-none focus:ring-2 focus:ring-blue-500/60 ${
+                task.completed
+                  ? "text-zinc-400 line-through dark:text-zinc-500"
+                  : "text-zinc-800 dark:text-zinc-100"
+              }`}
+              onKeyDown={e => {
+                if (e.key === "Enter" || e.key === " ") {
+                  onEditStart(task.id, task.title);
+                  e.preventDefault();
+                }
+              }}
+            >
+              {task.title}
+            </span>
+            {dueLabel && (
+              <span
+                className={`mt-0.5 text-xs ${
+                  showAsOverdue
+                    ? "text-red-600 dark:text-red-400"
+                    : "text-zinc-500 dark:text-zinc-400"
+                }`}
+              >
+                {dueLabel}
+              </span>
+            )}
+          </div>
         )}
       </div>
       <div

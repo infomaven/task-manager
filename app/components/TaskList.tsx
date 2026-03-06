@@ -7,6 +7,7 @@ type Task = {
   id: string;
   title: string;
   completed: boolean;
+  dueDate?: string | null;
 };
 
 type TaskListProps = {
@@ -51,7 +52,7 @@ export function TaskList({
 
   return (
     <ul className="divide-y divide-zinc-100 overflow-hidden rounded-lg border border-zinc-100 bg-white text-sm shadow-sm dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900/60">
-      {tasks.map((task) => (
+      {tasks.map(task => (
         <TaskItem
           key={task.id}
           task={task}
