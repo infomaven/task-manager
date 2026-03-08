@@ -7,8 +7,10 @@ type Task = {
   id: string;
   title: string;
   completed: boolean;
-  dueDate?: string | null;
+  // dueDate is always present, defaults to today if not provided
+  dueDate: string;
 };
+
 
 type TaskListProps = {
   tasks: Task[];

@@ -1,26 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a simple task manager application built using  [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+It has basic CRUD functionality (create, read, update, delete) and the user has ability to prioritize importance of tasks by Date. Tasks can be searched by completion status or by name. 
 
 ## Getting Started
 
-First, run the development server:
-
+1. clone the project from GitHub
+2. Start the dev server
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. You can start editing the UI by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+To run E2E tests with PlayWright, use
+```
+npm run test:e2e:ui
+```
+
+## Relevant Links
 
 To learn more about Next.js, take a look at the following resources:
 
