@@ -1,0 +1,26 @@
+---
+description: Write Playwright tests for every new component
+globs: app/components/**/*.tsx
+alwaysApply: false
+---
+
+# Playwright Tests for New Components
+
+Write Playwright e2e tests for every new component. Tests live in `tests/` and run with `npm run test:e2e`.
+
+## Guidelines
+
+- Add or extend tests in `tests/` when introducing new UI components or flows
+- Use `getByRole` with accessible names for resilient, accessible selectors
+- Test user flows (add, edit, delete, toggle) not implementation details
+
+```typescript
+// tests/task-manager.spec.ts
+test("can add and complete a task", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("textbox", { name: /add a new task/i }).fill("Buy milk");
+  await page.getByRole("button", { name: /add task/i }).click();
+  await expect(page.getByRole("button", { name: /buy milk/i })).toBeVisible();
+  await page.getByRole("checkbox", { name: /mark "buy milk" as complete/i }).check();
+});
+```

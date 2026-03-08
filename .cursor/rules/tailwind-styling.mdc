@@ -1,0 +1,23 @@
+---
+description: Use Tailwind utility classes; support dark mode
+globs: app/**/*.tsx
+alwaysApply: false
+---
+
+# Tailwind Styling
+
+Use Tailwind utility classes only. Support dark mode with `dark:` variants where the UI has a dark theme.
+
+## Guidelines
+
+- No inline styles or CSS modules; use Tailwind utilities
+- Add `dark:` variants for backgrounds, borders, text, and interactive states
+- Use semantic color tokens (e.g. `zinc`, `blue`) for consistency
+
+```tsx
+// ❌ BAD
+<div style={{ backgroundColor: "#fff" }} className="p-4">
+
+// ✅ GOOD
+<div className="rounded-lg border border-zinc-200 bg-white p-4 text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900/60 dark:text-zinc-100">
+```

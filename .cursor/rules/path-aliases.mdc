@@ -1,0 +1,17 @@
+---
+description: Use @/* path alias for imports
+globs: **/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Path Aliases
+
+Use the `@/*` path alias for imports instead of relative paths when crossing multiple directories.
+
+```typescript
+// ❌ BAD - deep relative path
+import { TaskManager } from "../../../app/components/TaskManager";
+
+// ✅ GOOD
+import { TaskManager } from "@/app/components/TaskManager";
+```

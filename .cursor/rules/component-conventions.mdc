@@ -1,0 +1,26 @@
+---
+description: Component structure and client/server boundaries
+globs: app/components/**/*.tsx
+alwaysApply: false
+---
+
+# Component Conventions
+
+- Place UI components in `app/components/`
+- Add `"use client"` at the top only when the component uses hooks, event handlers, or browser APIs
+- Define explicit prop types; avoid spreading untyped props
+
+```tsx
+// app/components/TaskItem.tsx
+"use client";
+
+type TaskItemProps = {
+  task: Task;
+  isEditing: boolean;
+  onEditSave: (id: string, value: string) => void;
+};
+
+export function TaskItem({ task, isEditing, onEditSave }: TaskItemProps) {
+  // ...
+}
+```

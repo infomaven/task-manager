@@ -1,0 +1,28 @@
+---
+description: Use semantic HTML and accessible names for Playwright getByRole
+globs: app/**/*.tsx
+alwaysApply: false
+---
+
+# Accessibility and Testability
+
+Use semantic HTML and accessible names so Playwright can use `getByRole` with name options and components stay accessible.
+
+## Guidelines
+
+- Use `aria-label` on icon-only buttons and inputs without visible labels
+- Prefer visible, descriptive button/link text when possible
+- Use semantic elements: `button`, `input`, `label`, `ul`/`li`, etc.
+
+```tsx
+// ❌ BAD - no accessible name
+<button><TrashIcon /></button>
+
+// ✅ GOOD
+<button aria-label={`Delete task "${task.title}"`}>
+  <TrashIcon />
+</button>
+
+// ✅ GOOD - visible text
+<button>Add task</button>
+```
