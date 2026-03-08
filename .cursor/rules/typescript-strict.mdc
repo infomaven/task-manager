@@ -1,0 +1,27 @@
+---
+description: Always use TypeScript strict mode
+alwaysApply: true
+---
+
+# TypeScript Strict Mode
+
+Always use TypeScript strict mode. Ensure `tsconfig.json` has `"strict": true` and avoid disabling strict checks.
+
+## Guidelines
+
+- No `any` types; use `unknown` or proper types when type is uncertain
+- Handle `null` and `undefined` explicitly
+- Use type annotations for function parameters and return values when inference is unclear
+
+```typescript
+// ❌ BAD
+function process(data: any) {
+  return data.value;
+}
+
+// ✅ GOOD
+function process(data: { value: string } | null) {
+  if (!data) return "";
+  return data.value;
+}
+```

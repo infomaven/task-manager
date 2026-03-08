@@ -1,0 +1,31 @@
+---
+description: Follow Next.js App Router conventions
+globs: app/**/*
+alwaysApply: false
+---
+
+# Next.js App Router Conventions
+
+Follow Next.js App Router conventions for routing, layouts, and data fetching.
+
+## Guidelines
+
+- Use `app/` directory structure: `page.tsx` for routes, `layout.tsx` for shared layouts
+- Server components by default; add `"use client"` only when using hooks, event handlers, or browser APIs
+- Use `loading.tsx` for loading states and `error.tsx` for error boundaries
+- Prefer colocating route-specific components in the route folder
+
+```typescript
+// app/dashboard/page.tsx - Server component (default)
+export default function DashboardPage() {
+  return <Dashboard />;
+}
+
+// app/components/InteractiveWidget.tsx - Client component
+"use client";
+import { useState } from "react";
+export function InteractiveWidget() {
+  const [count, setCount] = useState(0);
+  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;
+}
+```
